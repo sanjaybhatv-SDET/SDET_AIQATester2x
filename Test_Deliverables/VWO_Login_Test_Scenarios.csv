@@ -1,0 +1,26 @@
+Test Scenario ID,Test Scenario Description,Test Type,Priority
+TS_01,Verify successful login with valid email and valid password,Functional,High
+TS_02,Verify successful login with valid email and password by pressing 'Enter' key,Functional,Medium
+TS_03,Verify login failure with valid email but invalid password,Negative,High
+TS_04,Verify login failure with invalid email but valid password,Negative,High
+TS_05,Verify login failure when both email and password are invalid,Negative,High
+TS_06,Verify login failure when email field is blank and password is provided,Negative,High
+TS_07,Verify login failure when password field is blank and email is provided,Negative,High
+TS_08,Verify login failure when both email and password fields are blank,Negative,High
+TS_09,Verify email field validation ensures correct email format (e.g. missing @),Boundary/Negative,Medium
+TS_10,Verify password field is masked (displayed as bullets or asterisks),Functional/Security,High
+TS_11,Verify presence and functionality of 'Show/Hide Password' toggle,Usability,Low
+TS_12,Verify login functionality is blocked for a locked or deactivated account,Security,High
+TS_13,Verify account lockout after multiple consecutive failed login attempts (e.g. 5 attempts),Security,High
+TS_14,Verify login system vulnerability against standard SQL Injection attacks in email field,Security,High
+TS_15,Verify login system vulnerability against Cross-Site Scripting (XSS) via input fields,Security,High
+TS_16,Verify session timeout logs the user out automatically after prolonged inactivity,Session/Security,High
+TS_17,Verify user cannot access dashboard via URL directly without logging in,Session/Security,High
+TS_18,Verify successful logout prevents utilizing the browser 'Back' button to re-enter the dashboard,Session/Security,High
+TS_19,Verify password field handles maximum length boundary constraints (e.g. > 128 chars),Boundary,Medium
+TS_20,Verify password field handles minimum length boundary constraints,Boundary,Medium
+TS_21,Verify login functionality works correctly on Google Chrome latest version,Cross-Browser,Medium
+TS_22,Verify login functionality works correctly on Safari via iOS mobile viewport,Cross-Browser,Medium
+TS_23,Verify email field trims leading and trailing white spaces properly during authentication,Usability,Medium
+TS_24,Verify login page load time complies with the 2-second SLA constraint,Performance,Medium
+TS_25,Verify the 'Forgot Password' link navigates the user to the correct recovery flow,Functional,High

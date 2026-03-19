@@ -1,0 +1,14 @@
+Requirement ID,Requirement Description,Mapped Test Cases,Coverage Type,Coverage Status,Execution Status
+REQ_01,Valid login redirect to dashboard,TC_01,Functional,Covered,Pass
+REQ_02,Invalid login prevents redirection,TC_02; TC_03,Negative,Covered,Pass
+REQ_03,Empty fields prevent submission and show validation error,TC_04; TC_05,Negative,Covered,"TC_04=Fail, TC_05=Pass"
+REQ_04,System must block SQL injection via inputs,TC_06,Security,Covered,Pass
+REQ_05,System must block XSS via inputs,TC_07,Security,Covered,Pass
+REQ_06,Password field must utilize masking functionality,TC_08,Functional,Covered,Pass
+REQ_07,Dashboard requires active authentication session,TC_09; TC_10,Session Management,Covered,Pass
+REQ_08,Password fields constrained to max length boundaries,TC_11,Boundary,Covered,Pass
+REQ_09,Case sensitivity must be enforced,TC_12,Negative,Covered,Pass
+REQ_10,Forgot Password link correctly routes to recovery flow,TC_13,Functional,Covered,Pass
+REQ_11,Login supported via 'Enter' key stroke,TC_14,Functional,Covered,Pass
+REQ_12,Page load performance must be beneath 2 seconds,TC_15,Performance,Covered,Fail
+REQ_13,Account lockouts enforced after 5 failed attempts,None,Security,Gap Detected,Untested

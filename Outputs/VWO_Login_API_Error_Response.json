@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-03-19T11:45:00Z",
+  "endpoint": "POST https://api.vwo.com/v1/auth/login",
+  "status": 401,
+  "payload": {
+    "email": "unregistered-test@vwo.com",
+    "password": "***"
+  },
+  "response": {
+    "success": false,
+    "error_code": "AUTH_INVALID_CREDS",
+    "message": "Invalid username or password.",
+    "is_locked": false,
+    "remaining_attempts": 4
+  },
+  "note": "Raw output captured during manual API execution of TC_03. Used for attaching as evidence to Jira defect."
+}

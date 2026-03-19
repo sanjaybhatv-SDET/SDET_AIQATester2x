@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VWO Login - Test Execution Report</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .status-pass { color: #10b981; font-weight: 600; }
+        .status-fail { color: #ef4444; font-weight: 600; }
+        .bg-pass { background-color: #ecfdf5; border-left: 4px solid #10b981; }
+        .bg-fail { background-color: #fef2f2; border-left: 4px solid #ef4444; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-10 pb-5 border-b border-gray-300">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800"><i class="fa-solid fa-vial text-blue-600 mr-3"></i>VWO Login - Execution Report</h1>
+                <p class="text-gray-500 mt-2">Environment: Production (app.vwo.com) | Framework: RICE-POT Dashboard</p>
+            </div>
+            <div class="text-right">
+                <span class="inline-flex items-center rounded-md bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">v1.2.0</span>
+            </div>
+        </header>
+
+        <!-- Summary Dashboard widgets -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center">
+                <div class="bg-blue-100 p-4 rounded-lg text-blue-600 mr-4">
+                    <i class="fa-solid fa-list-check text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Total Executed</h3>
+                    <p class="text-3xl font-bold text-gray-800">15</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center">
+                <div class="bg-green-100 p-4 rounded-lg text-green-600 mr-4">
+                    <i class="fa-solid fa-check-circle text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Passed</h3>
+                    <p class="text-3xl font-bold text-green-600">13</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center">
+                <div class="bg-red-100 p-4 rounded-lg text-red-600 mr-4">
+                    <i class="fa-solid fa-times-circle text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Failed</h3>
+                    <p class="text-3xl font-bold text-red-600">2</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col items-center justify-center">
+                <div class="w-full max-w-[120px]">
+                    <canvas id="summaryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matrix Data Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-200 bg-slate-50 flex justify-between items-center">
+                <h3 class="text-lg font-medium text-slate-800 leading-6">Detailed Test Matrix</h3>
+                <span class="text-sm text-gray-500">Generated automatically from Test Cases</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-white">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Test ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Scenario</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Test Description</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Type</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_01</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Valid Login</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify successful login with valid credentials</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_02</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Invalid Login</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify login failure with incorrect password</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Negative</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_03</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Invalid Login</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify login failure with unregistered email</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Negative</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-fail">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_04</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Empty Fields</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify behavior when email field is blank <span class="text-red-500 font-semibold">(Bug: #B102)</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Negative</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-fail"><i class="fa-solid fa-xmark mr-2"></i>Fail</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_05</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Empty Fields</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify behavior when password field is blank</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Negative</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_06</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify SQL injection blocks in email field</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_07</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify XSS attempts in inputs are blocked</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_08</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify password masking functionality</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_09</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Session</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify accessing dashboard directly without active session</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_10</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Session</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify hitting browser back button after logout</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_11</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Boundary</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify maximum character length for password field</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Boundary</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_12</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify case sensitivity of password field</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Negative</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_13</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify presence and redirection of Forgot Password link</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-pass">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_14</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify login via 'Enter' key stroke</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Functional</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-pass"><i class="fa-solid fa-check mr-2"></i>Pass</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 bg-fail">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">TC_15</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Performance</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">Verify page load time compliance under normal load <span class="text-red-500 font-semibold">(Bug: #P201)</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Performance</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm status-fail"><i class="fa-solid fa-xmark mr-2"></i>Fail</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var ctx = document.getElementById('summaryChart').getContext('2d');
+            var myChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Passed', 'Failed'],
+                    datasets: [{
+                        data: [13, 2],
+                        backgroundColor: ['#10b981', '#ef4444'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
